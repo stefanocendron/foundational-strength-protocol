@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Practice — the week</title>
+<style>
+  :root { color-scheme: light; --blue:#2d6cdf; --ink:#17202a; --mut:#51607a; --green:#1f8a4c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#f6f7f9; color:var(--ink); }
+  header { background:#17202a; color:#fff; padding:16px 20px; }
+  header a { color:#fff; text-decoration:none; font-weight:600; }
+  .kicker { margin:0 0 6px; font-size:.85rem; opacity:.85; min-height:32px; }
+  h1 { margin:0 0 4px; font-size:clamp(1.5rem,5vw,2.1rem); }
+  .sub { margin:0 0 10px; opacity:.8; font-size:.88rem; line-height:1.4; }
+  .progress { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:1rem; font-weight:600; }
+  .progress .bar { flex:1 1 160px; height:10px; background:#2d3a4f; border-radius:6px; overflow:hidden; }
+  .progress .bar i { display:block; height:100%; width:0; background:#4fd17d; transition:width .3s; }
+  #reset { background:#2d3a4f; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:inherit; font-weight:600; min-height:44px; cursor:pointer; }
+  #day-done { display:none; background:#1f8a4c; color:#fff; border-radius:8px; padding:8px 14px; font-weight:700; }
+  #day-done.show { display:inline-block; }
+  nav.days { position:sticky; top:0; z-index:5; background:var(--blue); display:flex; gap:4px; padding:8px 12px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  nav.days a { flex:0 0 auto; color:#fff; text-decoration:none; font-weight:700; font-size:.95rem; padding:10px 14px; border-radius:8px; background:rgba(255,255,255,.14); min-height:44px; display:flex; align-items:center; }
+  nav.days a.here { background:#fff; color:var(--blue); }
+  main { max-width:1100px; margin:0 auto; padding:12px 16px 32px; }
+  h2 { font-size:clamp(1.05rem,3.5vw,1.25rem); margin:26px 0 10px; border-left:5px solid var(--blue); padding-left:10px; }
+  h3.opt { font-size:1rem; margin:14px 0 6px; color:var(--mut); }
+  .switch { display:flex; gap:8px; margin:6px 0 12px; flex-wrap:wrap; }
+  .switch label { display:flex; align-items:center; gap:8px; background:#fff; border:2px solid #cfd7e3; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; min-height:48px; }
+  .switch label.on { border-color:var(--blue); background:#eaf1fd; }
+  .switch input { width:22px; height:22px; }
+  article.ex { background:#fff; border:1px solid #dde3ec; border-radius:12px; padding:14px; margin:12px 0; }
+  article.ex.hidden { display:none; }
+  .head { display:flex; align-items:flex-start; gap:12px; cursor:pointer; }
+  .head input { width:34px; height:34px; margin-top:-2px; flex:0 0 auto; accent-color:var(--green); cursor:pointer; }
+  .head .name { font-weight:700; font-size:1.1rem; line-height:1.3; }
+  article.ex.is-done .head .name { color:#6b7a90; text-decoration:line-through; text-decoration-color:#9aa7bb; }
+  article.ex.is-done .head input { background:#fff; }
+  .rx { font-size:.98rem; color:#243249; font-weight:600; margin:6px 0 0 40px; }
+  .note { font-size:.8rem; color:#67788f; margin:6px 0 0 40px; }
+  ul.cues { margin:6px 0 0 40px; padding-left:18px; font-size:.9rem; color:#33415c; line-height:1.45; }
+  .ladder { font-size:.76rem; color:#67788f; margin:6px 0 0 40px; }
+  .timers { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0 40px; }
+  button.timer { background:#eaf1fd; color:#1d4fb8; border:2px solid #9db9ee; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:1.05rem; min-width:120px; min-height:48px; cursor:pointer; font-variant-numeric:tabular-nums; }
+  button.timer.running { background:#fff6d6; border-color:#e4c25a; color:#6b4f00; }
+  button.timer.finished { background:#dcf5e5; border-color:#4fd17d; color:#14532d; }
+  .cands { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-top:12px; }
+  figure { margin:0; background:#fff; border:1px solid #dde3ec; border-radius:10px; padding:8px; display:flex; flex-direction:column; }
+  figure img, figure video { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:6px; }
+  figure.failed img, figure.failed video { display:none; }
+  figure.failed { min-height:60px; justify-content:center; }
+  figure.failed figcaption::before { content:'⚠ media unavailable — '; color:#b00; font-weight:700; }
+  figcaption { font-size:.74rem; color:#44536b; margin-top:6px; line-height:1.35; }
+  figcaption b { color:var(--ink); }
+  .proxy { display:inline-block; font-size:.68rem; font-weight:700; color:#7a4b00; background:#ffe9b3; border-radius:4px; padding:0 5px; margin-left:4px; vertical-align:middle; }
+  footer { padding:18px 20px 30px; text-align:center; font-size:.8rem; color:#51607a; line-height:1.5; }
+  footer b { color:var(--ink); }
+  /* week launcher */
+  .week { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:16px; }
+  a.daycard { display:block; background:#fff; border:1px solid #dde3ec; border-left:6px solid var(--blue); border-radius:12px; padding:16px; text-decoration:none; color:var(--ink); min-height:120px; }
+  a.daycard b { display:block; font-size:1.25rem; margin-bottom:6px; }
+  a.daycard span { display:block; font-size:.84rem; color:#44536b; line-height:1.45; }
+  a.daycard em { display:block; font-style:normal; font-size:.8rem; color:#67788f; margin-top:8px; }
+  .rules { background:#fff8e1; border:1px solid #eadfae; border-radius:12px; padding:14px 16px; margin-top:22px; font-size:.88rem; line-height:1.5; }
+  .rules b { display:block; margin-top:6px; }
+  .rules b:first-child { margin-top:0; }
+  .links { margin-top:18px; font-size:.88rem; }
+  .links a { color:var(--blue); font-weight:600; }
+  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.note,ul.cues,.ladder,.timers { margin-left:0; } }
+</style>
+
+</head>
+<body data-day="index">
+<header>
+<p class="kicker">Longevity &amp; Foundational Strength Protocol</p><h1>Daily Practice — the week</h1><p class="sub">Three anchors a day (wake · desk break · laptop-close), 5–15 min bouts, floor + wall only. Two runs a week, never consecutive.</p>
+</header>
+<nav class="days"><a href="index.html">Week</a><a href="monday.html">Mon</a><a href="tuesday.html">Tue</a><a href="wednesday.html">Wed</a><a href="thursday.html">Thu</a><a href="friday.html">Fri</a><a href="saturday.html">Sat</a><a href="sunday.html">Sun</a></nav>
+<main>
+<h2 style="margin-top:8px">Phase 1 — Zero-Hardware Foundation</h2><p style="margin:0 0 6px;color:#51607a">Open the day, work top to bottom, tick each exercise done. Ticks reset every day.</p><div class="week"><a class="daycard" href="monday.html"><b>Monday</b><span>Morning Wake-Up Flow · Posterior-Chain Snack · Strength A — Push + Core · Evening Coda</span><em>21 exercises</em></a><a class="daycard" href="tuesday.html"><b>Tuesday</b><span>Morning Wake-Up Flow · Upper-Body Snack · Coda + Extra Mobility · Outdoor — Zone 2 run</span><em>19 exercises</em></a><a class="daycard" href="wednesday.html"><b>Wednesday</b><span>Morning Wake-Up Flow · Posterior-Chain Snack · Strength B — Legs + Core · Evening Coda</span><em>21 exercises</em></a><a class="daycard" href="thursday.html"><b>Thursday</b><span>Morning Wake-Up Flow · Upper-Body Snack · Coda + Balance Focus</span><em>15 exercises</em></a><a class="daycard" href="friday.html"><b>Friday</b><span>Morning Wake-Up Flow · Posterior-Chain Snack · Strength C — Pull + Hinge · Evening Coda</span><em>21 exercises</em></a><a class="daycard" href="saturday.html"><b>Saturday</b><span>Morning Wake-Up Flow · Midday Snack — pick ONE block · Evening Coda · Outdoor — Zone 2 run</span><em>16 (+5 if you pick the Upper-Body snack) exercises</em></a><a class="daycard" href="sunday.html"><b>Sunday</b><span>Longer Flow — Mobility + Balance · Minimum Viable Day (or full rest)</span><em>12 exercises</em></a></div><div class="rules"><b>Every day (the chassis)</b> Wake-Up Flow 5 min · 1 desk snack 5 min · Evening Coda 3 min · toothbrush balance 30 s/side AM+PM · couch stretch + deep-squat hold<br><b>Weeks 1–2</b> half volume: one snack/day, evening bouts ≤10 min at 2 RIR, runs ≤30 min<br><b>Never</b> 3 runs/week or consecutive runs · new rungs during deload · Nordics next to a hard run · missing twice in a row · making up lost volume<br><b>Traffic light</b> morning RHR + sleep score → green = go · amber = auto-regulate (easy first sets, no failure work) · red = MVD + mobility, runs cancelled — logged as guardrail</div><h2 id="library">Movement-Pattern Library (protocol §1.3 — not in a daily Rx)</h2><article class="ex" data-key="bird_dog"><div class="head"><span class="name">Bird-Dog</span></div><div class="rx">not in a daily Rx — anti-extension core option (§1.3 pattern #6)</div><div class="cands"><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2022/07/Bird-Dog.gif" alt="bird_dog" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#1 [FitnessProgramer]</b> Bird-Dog</figcaption></figure><figure><img src="https://firebasestorage.googleapis.com/v0/b/personalfinanceai-cursor.appspot.com/o/trainai%2Fcreator-media%2F2026-10-07%2Ftrainai-bird-dog-6f8a94d442daab42.gif?alt=media&amp;token=1a195498-13b9-49ef-b2d0-2a70452ee899" alt="bird_dog" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#2 [TrainAI]</b> Bird-Dog</figcaption></figure><figure><video src="https://previews.movekit.com/exercises/bird-dog/video.mp4" autoplay muted loop playsinline loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"></video><figcaption><b>#3 [Movekit]</b> Bird-Dog (MP4)</figcaption></figure><figure><img src="https://exercises.loadmuscle.com/gifs/720/1241.webp" alt="bird_dog" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#4 [LoadMuscle]</b> Bird-Dog (animated WebP)</figcaption></figure></div></article><article class="ex" data-key="copenhagen_plank"><div class="head"><span class="name">Copenhagen Plank (feet on bed)</span></div><div class="rx">not in a daily Rx — anti-lateral-flexion + adductors, feet on bed (§1.3 pattern #6)</div><div class="cands"><figure><img src="https://exercisegif.com/gifs/copenhagen-plank/copenhagen-plank-male.gif" alt="copenhagen_plank" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#1 [ExerciseGIF]</b><span class="proxy" title="proxy / cousin movement, or equipment shown that you won't have">≈</span> Copenhagen Plank — bench shown; use the bed edge</figcaption></figure><figure><video src="https://previews.movekit.com/exercises/copenhagen-plank/video.mp4" autoplay muted loop playsinline loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"></video><figcaption><b>#2 [Movekit]</b> Copenhagen Plank (MP4)</figcaption></figure><figure><img src="https://firebasestorage.googleapis.com/v0/b/personalfinanceai-cursor.appspot.com/o/trainai%2Fcreator-media%2F2026-10-07%2Ftrainai-legacy-1775-9ec12e5986207041.gif?alt=media&amp;token=b5e03c28-4967-484c-be0d-754674263e98" alt="copenhagen_plank" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#3 [TrainAI]</b><span class="proxy" title="proxy / cousin movement, or equipment shown that you won't have">≈</span> Copenhagen Side Plank — hip-adduction variant</figcaption></figure></div></article>
+</main>
+<footer>
+<b>Traffic light:</b> morning RHR + sleep score → green = go · amber = auto-regulate (easy first sets, no failure work) · red = MVD + mobility, runs cancelled — logged as guardrail<br><b>Never:</b> 3 runs/week or consecutive runs · new rungs during deload · Nordics next to a hard run · missing twice in a row · making up lost volume<br>Animations stream from their publishers (ExerciseGIF, FitnessProgramer, TrainAI, Movekit, LoadMuscle) — an internet connection is needed; no media is hosted here.
+</footer>
+<script>(function(){
+  var day=document.body.dataset.day,today=new Date().toLocaleDateString('sv'),P='fsp:v1:';
+  function k(key){return P+day+':'+key+':'+today;}
+  function sweep(pred){try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk.indexOf(P)===0&&pred(kk)){localStorage.removeItem(kk);}}}catch(e){}}
+  sweep(function(kk){return kk.slice(-10)!==today;});
+  function visible(){return Array.prototype.filter.call(document.querySelectorAll('article.ex'),function(a){return a.querySelector('input.done')&&!a.classList.contains('hidden')&&!a.closest('[data-option].hidden');});}
+  function update(){
+    var v=visible(),n=0;
+    v.forEach(function(a){var cb=a.querySelector('input.done');if(cb.checked){n++;}a.classList.toggle('is-done',cb.checked);});
+    var dc=document.getElementById('done-count'),tc=document.getElementById('total-count'),bar=document.getElementById('bar');
+    if(dc){dc.textContent=n;}if(tc){tc.textContent=v.length;}if(bar){bar.style.width=(v.length?Math.round(100*n/v.length):0)+'%';}
+    var dd=document.getElementById('day-done');if(dd){dd.classList.toggle('show',v.length>0&&n>=v.length);}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('article.ex'),function(a){
+    var key=a.dataset.key,cb=a.querySelector('input.done');if(!cb){return;}
+    try{cb.checked=localStorage.getItem(k(key))==='1';}catch(e){}
+    cb.addEventListener('change',function(){try{if(cb.checked){localStorage.setItem(k(key),'1');}else{localStorage.removeItem(k(key));}}catch(e){}update();});
+  });
+  var r=document.getElementById('reset');if(r){r.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('article.ex input.done'),function(cb){cb.checked=false;});
+    sweep(function(kk){return kk.indexOf(P+day+':')===0&&kk.slice(-10)===today;});update();});}
+  var sw=document.querySelectorAll('input[name="option"]');
+  if(sw.length){
+    Array.prototype.forEach.call(sw,function(x){x.addEventListener('change',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-option]'),function(g){g.classList.toggle('hidden',g.getAttribute('data-option')!==x.value);});
+      Array.prototype.forEach.call(document.querySelectorAll('.switch label'),function(l){l.classList.toggle('on',l.contains(x));});
+      try{localStorage.setItem(k('option'),x.value);}catch(e){}update();});});
+    var saved=null;try{saved=localStorage.getItem(k('option'));}catch(e){}
+    var target=document.querySelector('input[name="option"][value="'+(saved||'')+'"]');
+    if(target&&saved&&!target.checked){target.click();}else{update();}
+  }
+  var ctx=null;
+  function beep(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();var t=ctx.currentTime;[0,0.18].forEach(function(off){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+off);g.gain.exponentialRampToValueAtTime(0.3,t+off+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.15);o.connect(g);g.connect(ctx.destination);o.start(t+off);o.stop(t+off+0.16);});}catch(e){}}
+  Array.prototype.forEach.call(document.querySelectorAll('button.timer'),function(b){
+    var s=parseInt(b.getAttribute('data-s'),10);b.textContent='\u25B6 '+s+' s';
+    b.addEventListener('click',function(){
+      if(b.dataset.running){return;}b.dataset.running='1';b.classList.add('running');b.classList.remove('finished');
+      var left=s;b.textContent=left+' s';
+      var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);delete b.dataset.running;b.classList.remove('running');b.classList.add('finished');b.textContent='\u2713 '+s+' s';beep();setTimeout(function(){b.classList.remove('finished');b.textContent='\u25B6 '+s+' s';},4000);}else{b.textContent=left+' s';}},1000);
+    });
+  });
+  update();
+})();</script>
+</body></html>
