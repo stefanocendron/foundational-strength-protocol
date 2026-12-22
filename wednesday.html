@@ -130,6 +130,8 @@
       var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);delete b.dataset.running;b.classList.remove('running');b.classList.add('finished');b.textContent='\u2713 '+s+' s';beep();setTimeout(function(){b.classList.remove('finished');b.textContent='\u25B6 '+s+' s';},4000);}else{b.textContent=left+' s';}},1000);
     });
   });
+  // on a phone the day strip scrolls sideways: keep the current day's tab in view
+  var here=document.querySelector('nav.days a.here');if(here){try{here.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
   update();
 })();</script>
 </body></html>
