@@ -27,8 +27,22 @@
   nav.days a.here { background:#fff; color:var(--blue); }
   main { max-width:1100px; margin:0 auto; padding:12px 16px 32px; }
   h2 { font-size:clamp(1.05rem,3.5vw,1.25rem); margin:26px 0 10px; border-left:5px solid var(--blue); padding-left:10px; }
-  section.blk { border-radius:14px; padding:12px 14px 2px; margin:16px 0; background:var(--bg,#fff); }
-  section.blk > h2 { margin-top:0; border-left-color:var(--acc,var(--blue)); }
+  /* 2026-12-23 (owner): every block of the day collapses to its title line and expands on
+     click; the per-exercise "What it's for" / "How to do it" toggles sit inside. */
+  details.blk { border-radius:14px; margin:16px 0; background:var(--bg,#fff); }
+  details.blk > summary.bh { list-style:none; cursor:pointer; user-select:none; display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; padding:14px 14px 12px; border-radius:14px; }
+  details.blk > summary.bh::-webkit-details-marker { display:none; }
+  details.blk > summary.bh:hover h2 { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+  summary.bh h2 { margin:0; border-left-color:var(--acc,var(--blue)); flex:0 1 auto; }
+  summary.bh .sub { margin:0; opacity:.8; font-size:.88rem; line-height:1.4; flex:1 1 200px; }
+  summary.bh .cnt { font-size:.78rem; font-weight:700; color:var(--mut,#5b6b82); background:#fff; border:1px solid #dde3ec; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  summary.bh .chev { color:var(--acc,var(--blue)); font-weight:700; font-size:1.35rem; line-height:1; transition:transform .15s; }
+  details.blk[open] > summary.bh { padding-bottom:4px; }
+  details.blk[open] > summary.bh .chev { transform:rotate(180deg); }
+  details.blk > .bbody { padding:0 14px 2px; }
+  .bulk { display:inline-flex; gap:8px; margin-left:8px; }
+  .mini { background:#2d3a4f; color:#fff; border:0; border-radius:8px; padding:6px 12px; font:inherit; font-weight:600; font-size:.85rem; min-height:36px; cursor:pointer; }
+  .mini.ghost { background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.55); color:#fff; }
   .chip { display:inline-flex; align-items:center; gap:6px; border:2px solid var(--acc); background:var(--bg); color:#17202a; border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:700; line-height:1.2; }
   .dot { display:inline-block; width:11px; height:11px; border-radius:50%; background:var(--acc); margin-right:7px; vertical-align:middle; }
   h3.opt { font-size:1rem; margin:14px 0 6px; color:var(--mut); }
@@ -44,11 +58,19 @@
   article.ex.is-done .head .name { color:#6b7a90; text-decoration:line-through; text-decoration-color:#9aa7bb; }
   article.ex.is-done .head input { background:#fff; }
   .rx { font-size:.98rem; color:#243249; font-weight:600; margin:6px 0 0 40px; }
-  .why { font-size:.9rem; color:#33415c; line-height:1.45; margin:8px 0 0 40px; padding:8px 12px; border-left:3px solid var(--acc,var(--blue)); background:rgba(255,255,255,.55); border-radius:0 8px 8px 0; }
-  .why b { color:var(--ink); }
+  /* 2026-12-23: the long text expands only on click (owner's request) — Rx, note, timers and media stay visible */
+  details.why, details.howto { margin:8px 0 0 40px; font-size:.9rem; color:#33415c; }
+  details.why > summary, details.howto > summary { list-style:none; cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:6px;
+      padding:4px 12px 4px 9px; border:1px solid #dde3ec; border-radius:999px; background:#fff; color:var(--ink); font-weight:700; font-size:.78rem; }
+  details.why > summary::-webkit-details-marker, details.howto > summary::-webkit-details-marker { display:none; }
+  details.why > summary::before, details.howto > summary::before { content:'▸'; color:var(--acc,var(--blue)); font-size:.85rem; }
+  details.why[open] > summary::before, details.howto[open] > summary::before { content:'▾'; }
+  details.why > summary:hover, details.howto > summary:hover { border-color:var(--acc,var(--blue)); }
+  details.why > p { margin:8px 0 0; padding:8px 12px; border-left:3px solid var(--acc,var(--blue)); background:rgba(255,255,255,.55); border-radius:0 8px 8px 0; line-height:1.45; }
+  details.howto > ul.cues { margin:8px 0 0; padding-left:18px; line-height:1.45; }
+  details.howto > .ladder { margin:8px 0 0; font-size:.76rem; color:#67788f; }
   .note { font-size:.8rem; color:#67788f; margin:6px 0 0 40px; }
-  ul.cues { margin:6px 0 0 40px; padding-left:18px; font-size:.9rem; color:#33415c; line-height:1.45; }
-  .ladder { font-size:.76rem; color:#67788f; margin:6px 0 0 40px; }
+  ul.cues { font-size:.9rem; color:#33415c; }
   .timers { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0 40px; }
   button.timer { background:#eaf1fd; color:#1d4fb8; border:2px solid #9db9ee; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:1.05rem; min-width:120px; min-height:48px; cursor:pointer; font-variant-numeric:tabular-nums; }
   button.timer.running { background:#fff6d6; border-color:#e4c25a; color:#6b4f00; }
@@ -78,7 +100,7 @@
   .rules b:first-child { margin-top:0; }
   .links { margin-top:18px; font-size:.88rem; }
   .links a { color:var(--blue); font-weight:600; }
-  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.why,.note,ul.cues,.ladder,.timers { margin-left:0; } }
+  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.note,details.why,details.howto,.timers { margin-left:0; } }
 .c-yellow{--bg:#fff4c2;--acc:#c99700;}.c-purple{--bg:#ece4ff;--acc:#7b4de0;}.c-green{--bg:#dff3e3;--acc:#2f9e52;}.c-blue{--bg:#ddeafc;--acc:#2d6cdf;}.c-red{--bg:#fde3e0;--acc:#d9452f;}.c-teal{--bg:#d9f3f6;--acc:#0f94a3;}.c-grey{--bg:#e9ecf1;--acc:#6b7a90;}</style>
 
 </head>
@@ -98,10 +120,26 @@
   function k(key){return P+day+':'+key+':'+today;}
   function sweep(pred){try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk.indexOf(P)===0&&pred(kk)){localStorage.removeItem(kk);}}}catch(e){}}
   sweep(function(kk){return kk.slice(-10)!==today;});
+  // blocks of the day (2026-12-23, owner): collapsed by default, open on click, the open
+  // state remembered for today; Reset clears ticks only, never this state
+  var blks=document.querySelectorAll('details.blk');
+  function setBlk(d,open){try{var kk=k('blk:'+d.dataset.block);if(open){localStorage.setItem(kk,'1');}else{localStorage.removeItem(kk);}}catch(e){}}
+  Array.prototype.forEach.call(blks,function(d){
+    try{if(localStorage.getItem(k('blk:'+d.dataset.block))==='1'){d.open=true;}}catch(e){}
+    if(location.hash==='#b-'+d.dataset.block){d.open=true;}
+    d.addEventListener('toggle',function(){setBlk(d,d.open);});
+  });
+  var ea=document.getElementById('expand-all'),ca=document.getElementById('collapse-all');
+  if(ea){ea.addEventListener('click',function(){Array.prototype.forEach.call(blks,function(d){d.open=true;});});}
+  if(ca){ca.addEventListener('click',function(){Array.prototype.forEach.call(blks,function(d){d.open=false;});});}
   function visible(){return Array.prototype.filter.call(document.querySelectorAll('article.ex'),function(a){return a.querySelector('input.done')&&!a.classList.contains('hidden')&&!a.closest('[data-option].hidden');});}
   function update(){
     var v=visible(),n=0;
     v.forEach(function(a){var cb=a.querySelector('input.done');if(cb.checked){n++;}a.classList.toggle('is-done',cb.checked);});
+    Array.prototype.forEach.call(blks,function(d){var c=d.querySelector('summary .cnt');if(!c){return;}
+      var va=Array.prototype.filter.call(d.querySelectorAll('article.ex'),function(a){return a.querySelector('input.done')&&!a.classList.contains('hidden')&&!a.closest('[data-option].hidden');});
+      var m=va.filter(function(a){return a.querySelector('input.done').checked;}).length;
+      c.textContent=m?(m+'/'+va.length+' done'):(va.length+(va.length===1?' exercise':' exercises'));});
     var dc=document.getElementById('done-count'),tc=document.getElementById('total-count'),bar=document.getElementById('bar');
     if(dc){dc.textContent=n;}if(tc){tc.textContent=v.length;}if(bar){bar.style.width=(v.length?Math.round(100*n/v.length):0)+'%';}
     var dd=document.getElementById('day-done');if(dd){dd.classList.toggle('show',v.length>0&&n>=v.length);}
@@ -113,7 +151,7 @@
   });
   var r=document.getElementById('reset');if(r){r.addEventListener('click',function(){
     Array.prototype.forEach.call(document.querySelectorAll('article.ex input.done'),function(cb){cb.checked=false;});
-    sweep(function(kk){return kk.indexOf(P+day+':')===0&&kk.slice(-10)===today;});update();});}
+    sweep(function(kk){return kk.indexOf(P+day+':')===0&&kk.slice(-10)===today&&kk.indexOf(':blk:')===-1;});update();});}
   var sw=document.querySelectorAll('input[name="option"]');
   if(sw.length){
     Array.prototype.forEach.call(sw,function(x){x.addEventListener('change',function(){
