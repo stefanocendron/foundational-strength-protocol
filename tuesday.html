@@ -70,6 +70,18 @@
   details.howto > ul.cues { margin:8px 0 0; padding-left:18px; line-height:1.45; }
   details.howto > .ladder { margin:8px 0 0; font-size:.76rem; color:#67788f; }
   .note { font-size:.8rem; color:#67788f; margin:6px 0 0 40px; }
+  .link { margin:6px 0 0 40px; font-size:.85rem; }
+  .link a { color:var(--acc,var(--blue)); font-weight:700; text-decoration:none; }
+  .link a::after { content:' →'; }
+  /* guide page (hamstrings.html) */
+  article.opt .head { cursor:default; }
+  article.opt .chip { margin-left:auto; }
+  .swap { margin:8px 0 0 40px; font-size:.9rem; color:#33415c; line-height:1.45; }
+  table.swap { border-collapse:collapse; margin:14px 0 0; font-size:.86rem; background:#fff; }
+  table.swap th, table.swap td { border:1px solid #dde3ec; padding:7px 10px; text-align:left; vertical-align:top; }
+  table.swap th { background:#eef2f8; }
+  ol.sources { font-size:.8rem; color:#67788f; margin:10px 0 0 20px; padding-left:18px; line-height:1.5; }
+  ol.sources a { color:var(--blue); }
   ul.cues { font-size:.9rem; color:#33415c; }
   .timers { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0 40px; }
   button.timer { background:#eaf1fd; color:#1d4fb8; border:2px solid #9db9ee; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:1.05rem; min-width:120px; min-height:48px; cursor:pointer; font-variant-numeric:tabular-nums; }
@@ -100,7 +112,7 @@
   .rules b:first-child { margin-top:0; }
   .links { margin-top:18px; font-size:.88rem; }
   .links a { color:var(--blue); font-weight:600; }
-  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.note,details.why,details.howto,.timers { margin-left:0; } }
+  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.note,details.why,details.howto,.link,.swap,.timers { margin-left:0; } .swap { overflow-x:auto; } }
 .c-yellow{--bg:#fff4c2;--acc:#c99700;}.c-purple{--bg:#ece4ff;--acc:#7b4de0;}.c-green{--bg:#dff3e3;--acc:#2f9e52;}.c-blue{--bg:#ddeafc;--acc:#2d6cdf;}.c-red{--bg:#fde3e0;--acc:#d9452f;}.c-teal{--bg:#d9f3f6;--acc:#0f94a3;}.c-grey{--bg:#e9ecf1;--acc:#6b7a90;}</style>
 
 </head>

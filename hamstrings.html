@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hamstring strength without kneeling — alternatives to the Nordic negative</title>
+<style>
+  :root { color-scheme: light; --blue:#2d6cdf; --ink:#17202a; --mut:#51607a; --green:#1f8a4c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#f6f7f9; color:var(--ink); }
+  header { background:#17202a; color:#fff; padding:16px 20px; }
+  header a { color:#fff; text-decoration:none; font-weight:600; }
+  .kicker { margin:0 0 6px; font-size:.85rem; opacity:.85; min-height:32px; }
+  h1 { margin:0 0 4px; font-size:clamp(1.5rem,5vw,2.1rem); }
+  .sub { margin:0 0 10px; opacity:.8; font-size:.88rem; line-height:1.4; }
+  .banner { background:#ffe9b3; color:#4a3500; padding:10px 14px; border-radius:8px; font-size:.86rem; line-height:1.4; margin:0 0 10px; }
+  .banner b { color:#3a2a00; }
+  .progress { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:1rem; font-weight:600; }
+  .progress .bar { flex:1 1 160px; height:10px; background:#2d3a4f; border-radius:6px; overflow:hidden; }
+  .progress .bar i { display:block; height:100%; width:0; background:#4fd17d; transition:width .3s; }
+  #reset { background:#2d3a4f; color:#fff; border:0; border-radius:8px; padding:10px 16px; font:inherit; font-weight:600; min-height:44px; cursor:pointer; }
+  #day-done { display:none; background:#1f8a4c; color:#fff; border-radius:8px; padding:8px 14px; font-weight:700; }
+  #day-done.show { display:inline-block; }
+  nav.days { position:sticky; top:0; z-index:5; background:var(--blue); display:flex; gap:4px; padding:8px 12px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  nav.days a { flex:0 0 auto; color:#fff; text-decoration:none; font-weight:700; font-size:.95rem; padding:10px 14px; border-radius:8px; background:rgba(255,255,255,.14); min-height:44px; display:flex; align-items:center; }
+  nav.days a.here { background:#fff; color:var(--blue); }
+  main { max-width:1100px; margin:0 auto; padding:12px 16px 32px; }
+  h2 { font-size:clamp(1.05rem,3.5vw,1.25rem); margin:26px 0 10px; border-left:5px solid var(--blue); padding-left:10px; }
+  /* 2026-12-23 (owner): every block of the day collapses to its title line and expands on
+     click; the per-exercise "What it's for" / "How to do it" toggles sit inside. */
+  details.blk { border-radius:14px; margin:16px 0; background:var(--bg,#fff); }
+  details.blk > summary.bh { list-style:none; cursor:pointer; user-select:none; display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; padding:14px 14px 12px; border-radius:14px; }
+  details.blk > summary.bh::-webkit-details-marker { display:none; }
+  details.blk > summary.bh:hover h2 { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+  summary.bh h2 { margin:0; border-left-color:var(--acc,var(--blue)); flex:0 1 auto; }
+  summary.bh .sub { margin:0; opacity:.8; font-size:.88rem; line-height:1.4; flex:1 1 200px; }
+  summary.bh .cnt { font-size:.78rem; font-weight:700; color:var(--mut,#5b6b82); background:#fff; border:1px solid #dde3ec; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  summary.bh .chev { color:var(--acc,var(--blue)); font-weight:700; font-size:1.35rem; line-height:1; transition:transform .15s; }
+  details.blk[open] > summary.bh { padding-bottom:4px; }
+  details.blk[open] > summary.bh .chev { transform:rotate(180deg); }
+  details.blk > .bbody { padding:0 14px 2px; }
+  .bulk { display:inline-flex; gap:8px; margin-left:8px; }
+  .mini { background:#2d3a4f; color:#fff; border:0; border-radius:8px; padding:6px 12px; font:inherit; font-weight:600; font-size:.85rem; min-height:36px; cursor:pointer; }
+  .mini.ghost { background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.55); color:#fff; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border:2px solid var(--acc); background:var(--bg); color:#17202a; border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:700; line-height:1.2; }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:50%; background:var(--acc); margin-right:7px; vertical-align:middle; }
+  h3.opt { font-size:1rem; margin:14px 0 6px; color:var(--mut); }
+  .switch { display:flex; gap:8px; margin:6px 0 12px; flex-wrap:wrap; }
+  .switch label { display:flex; align-items:center; gap:8px; background:#fff; border:2px solid #cfd7e3; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; min-height:48px; }
+  .switch label.on { border-color:var(--blue); background:#eaf1fd; }
+  .switch input { width:22px; height:22px; }
+  article.ex { background:#fff; border:1px solid #dde3ec; border-radius:12px; padding:14px; margin:12px 0; }
+  article.ex.hidden { display:none; }
+  .head { display:flex; align-items:flex-start; gap:12px; cursor:pointer; }
+  .head input { width:34px; height:34px; margin-top:-2px; flex:0 0 auto; accent-color:var(--green); cursor:pointer; }
+  .head .name { font-weight:700; font-size:1.1rem; line-height:1.3; }
+  article.ex.is-done .head .name { color:#6b7a90; text-decoration:line-through; text-decoration-color:#9aa7bb; }
+  article.ex.is-done .head input { background:#fff; }
+  .rx { font-size:.98rem; color:#243249; font-weight:600; margin:6px 0 0 40px; }
+  /* 2026-12-23: the long text expands only on click (owner's request) — Rx, note, timers and media stay visible */
+  details.why, details.howto { margin:8px 0 0 40px; font-size:.9rem; color:#33415c; }
+  details.why > summary, details.howto > summary { list-style:none; cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:6px;
+      padding:4px 12px 4px 9px; border:1px solid #dde3ec; border-radius:999px; background:#fff; color:var(--ink); font-weight:700; font-size:.78rem; }
+  details.why > summary::-webkit-details-marker, details.howto > summary::-webkit-details-marker { display:none; }
+  details.why > summary::before, details.howto > summary::before { content:'▸'; color:var(--acc,var(--blue)); font-size:.85rem; }
+  details.why[open] > summary::before, details.howto[open] > summary::before { content:'▾'; }
+  details.why > summary:hover, details.howto > summary:hover { border-color:var(--acc,var(--blue)); }
+  details.why > p { margin:8px 0 0; padding:8px 12px; border-left:3px solid var(--acc,var(--blue)); background:rgba(255,255,255,.55); border-radius:0 8px 8px 0; line-height:1.45; }
+  details.howto > ul.cues { margin:8px 0 0; padding-left:18px; line-height:1.45; }
+  details.howto > .ladder { margin:8px 0 0; font-size:.76rem; color:#67788f; }
+  .note { font-size:.8rem; color:#67788f; margin:6px 0 0 40px; }
+  .link { margin:6px 0 0 40px; font-size:.85rem; }
+  .link a { color:var(--acc,var(--blue)); font-weight:700; text-decoration:none; }
+  .link a::after { content:' →'; }
+  /* guide page (hamstrings.html) */
+  article.opt .head { cursor:default; }
+  article.opt .chip { margin-left:auto; }
+  .swap { margin:8px 0 0 40px; font-size:.9rem; color:#33415c; line-height:1.45; }
+  table.swap { border-collapse:collapse; margin:14px 0 0; font-size:.86rem; background:#fff; }
+  table.swap th, table.swap td { border:1px solid #dde3ec; padding:7px 10px; text-align:left; vertical-align:top; }
+  table.swap th { background:#eef2f8; }
+  ol.sources { font-size:.8rem; color:#67788f; margin:10px 0 0 20px; padding-left:18px; line-height:1.5; }
+  ol.sources a { color:var(--blue); }
+  ul.cues { font-size:.9rem; color:#33415c; }
+  .timers { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 0 40px; }
+  button.timer { background:#eaf1fd; color:#1d4fb8; border:2px solid #9db9ee; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; font-size:1.05rem; min-width:120px; min-height:48px; cursor:pointer; font-variant-numeric:tabular-nums; }
+  button.timer.running { background:#fff6d6; border-color:#e4c25a; color:#6b4f00; }
+  button.timer.finished { background:#dcf5e5; border-color:#4fd17d; color:#14532d; }
+  .cands { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-top:12px; }
+  figure { margin:0; background:#fff; border:1px solid #dde3ec; border-radius:10px; padding:8px; display:flex; flex-direction:column; }
+  figure img, figure video { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:6px; }
+  /* videos are 16:9 with the subject centred: fill the square instead of letterboxing (2026-12-23) */
+  figure video { object-fit:cover; }
+  figure.failed img, figure.failed video { display:none; }
+  figure.failed { min-height:60px; justify-content:center; }
+  figure.failed figcaption::before { content:'⚠ media unavailable — '; color:#b00; font-weight:700; }
+  figcaption { font-size:.74rem; color:#44536b; margin-top:6px; line-height:1.35; }
+  figcaption b { color:var(--ink); }
+  .proxy { display:inline-block; font-size:.68rem; font-weight:700; color:#7a4b00; background:#ffe9b3; border-radius:4px; padding:0 5px; margin-left:4px; vertical-align:middle; }
+  footer { padding:18px 20px 30px; text-align:center; font-size:.8rem; color:#51607a; line-height:1.5; }
+  footer b { color:var(--ink); }
+  /* week launcher */
+  .week { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:16px; }
+  a.daycard { display:block; background:#fff; border:1px solid #dde3ec; border-left:6px solid var(--blue); border-radius:12px; padding:16px; text-decoration:none; color:var(--ink); min-height:120px; }
+  a.daycard b { display:block; font-size:1.25rem; margin-bottom:6px; }
+  .plan { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  a.daycard span.blk { display:block; font-size:.84rem; color:#44536b; line-height:1.5; }
+  a.daycard em { display:block; font-style:normal; font-size:.8rem; color:#67788f; margin-top:8px; }
+  .rules { background:#fff8e1; border:1px solid #eadfae; border-radius:12px; padding:14px 16px; margin-top:22px; font-size:.88rem; line-height:1.5; }
+  .rules b { display:block; margin-top:6px; }
+  .rules b:first-child { margin-top:0; }
+  .links { margin-top:18px; font-size:.88rem; }
+  .links a { color:var(--blue); font-weight:600; }
+  @media (max-width:480px) { .cands { grid-template-columns:repeat(2,1fr); } .rx,.note,details.why,details.howto,.link,.swap,.timers { margin-left:0; } .swap { overflow-x:auto; } }
+.c-yellow{--bg:#fff4c2;--acc:#c99700;}.c-purple{--bg:#ece4ff;--acc:#7b4de0;}.c-green{--bg:#dff3e3;--acc:#2f9e52;}.c-blue{--bg:#ddeafc;--acc:#2d6cdf;}.c-red{--bg:#fde3e0;--acc:#d9452f;}.c-teal{--bg:#d9f3f6;--acc:#0f94a3;}.c-grey{--bg:#e9ecf1;--acc:#6b7a90;}</style>
+
+</head>
+<body data-day="guide">
+<header>
+<p class="kicker"><a href="index.html">← Week</a> · Longevity &amp; Foundational Strength Protocol · guide</p><h1>Hamstring strength without kneeling</h1><p class="sub">Alternatives to the Nordic negative — same target, no body weight on the knees. Linked from every Nordic card on the day pages.</p>
+</header>
+<nav class="days"><a href="index.html">Week</a><a href="monday.html">Mon</a><a href="tuesday.html">Tue</a><a href="wednesday.html">Wed</a><a href="thursday.html">Thu</a><a href="friday.html">Fri</a><a href="saturday.html">Sat</a><a href="sunday.html">Sun</a></nav>
+<main>
+<p class="banner"><b>The rule first:</b> a movement that hurts the knee gets swapped, not pushed through. Stop the Nordic while it hurts; if knee pain lingers more than a week after stopping it, get it looked at.</p><details class="why" style="margin-left:0"><summary>What the Nordic trains — and why the knees can object</summary><p>Nordic negatives train eccentric strength of the knee-bending hamstrings and have the strongest injury-prevention evidence of any hamstring exercise: about half the injury rate in trials (rate ratio 0.29 in the first RCT[3]; pooled 0.49 across five studies[2]). Two catches. The Nordic kneels with the body weight pressing through the knees and then loads the knee flexors hard, so the knees can object. And it mainly recruits the inner hamstring (semitendinosus), while the outer long hamstring — the one most often strained in sprinting — is activated better by hip-extension exercises.[1] Sprint injuries happen when the hamstrings must brake the leg at long length,[6] so long-length eccentric strength is the real target. The three options below hit that target with no body weight on the knees. None of them has injury trials of its own — they share the mechanism,[6] the trials are for Nordic programmes[2][3] — so treat them as the best-evidence substitutes, not proven equals.</p></details><h2 id="options">Three ways to hit the same target</h2><p class="sub">Pick by what the knees allow and what is at hand. Every clip and still was frame-checked to show the movement it is labelled with; the ≈ variant badge marks a version with equipment you may not have.</p><article class="ex opt c-yellow" id="slider"><div class="head"><span class="name">1 · Slider (towel) leg curl — slow eccentric</span><span class="chip">Closest match</span></div><div class="note">Lying on your back: bridge the hips and slide the heels out and back on a towel — the Nordic's knee-bending job without kneeling.</div><details class="why"><summary>What it does</summary><p>The Nordic's job is eccentric strength of the knee-bending hamstrings. The slider curl trains the same knee-bending action and sits in the same high-intensity band in EMG studies;[5] the slow straightening phase is the eccentric part. Your back takes the floor and the knees carry nothing.</p></details><details class="howto"><summary>How to do it</summary><ul class="cues"><li>Setup: lie on your back, knees bent, heels on a folded towel (or socks) on a smooth floor, arms at your sides</li><li>Bridge: lift the hips and keep them up for the whole set — the set ends when the hips sag</li><li>Curl: slide the heels out until the legs are almost straight over 3–5 s, then pull them back in — that is one rep</li><li>Feel it: the back of the thighs; cramping in the calves instead means the heels need to dig down harder</li><li>Dose: 1–2 sets of 5 slow reps as the snack; 3 × 6–10 with a 4 s eccentric on the strength day</li></ul><div class="ladder">Ladder: both legs, small range → full range → 5 s straighten → one leg (other foot held off the floor)</div></details><div class="swap"><b>Swap it in:</b> snack Option B (Mon / Wed / Fri / Sat): 1–2 sets of 5 slow slider curls instead of 3 Nordic negatives. Friday strength bout: already 3 × 6–10 with a 4 s eccentric — this is now the primary hamstring exercise.</div><div class="cands"><figure><video src="https://previews.movekit.com/exercises/slider-leg-curl/video.mp4" autoplay muted loop playsinline loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"></video><figcaption><b>#1 [Movekit]</b> Slider leg curl, side view — hips bridged, heels slide out and back (MP4)</figcaption></figure><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/08/leg-curl-on-stability-ball.gif" alt="Same movement on a stability ball — at home use a towel on a smooth floor" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#2 [FitnessProgramer]</b> Same movement on a stability ball — at home use a towel on a smooth floor</figcaption></figure><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2022/02/Towel-Leg-Curl.gif" alt="Towel Leg Curl (the plan's exact slider-curl variant)" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#3 [FitnessProgramer]</b><span class="proxy" title="variant / cousin movement, or equipment shown that you won't have">≈ variant</span> Towel Leg Curl (the plan's exact slider-curl variant)</figcaption></figure></div></article><article class="ex opt c-green" id="sl-rdl"><div class="head"><span class="name">2 · Single-leg Romanian deadlift ("diver") — slow hinge</span><span class="chip">Long-hamstring option</span></div><div class="note">Standing on one leg: push the hips back over 3–5 s until the torso is horizontal, the back leg rising behind.</div><details class="why"><summary>What it does</summary><p>Hip-extension exercise trains the long hamstrings[1] at the long lengths where sprint injuries happen,[6] and it is the pattern of Askling's lengthening protocol (diver, extender, slider), which returned injured players to training in 28 vs 51 days compared with conventional rehab.[4] Standing, so the knees only ever carry you standing.</p></details><details class="howto"><summary>How to do it</summary><ul class="cues"><li>Setup: stand on one leg with a soft knee, the other foot just behind you, arms in front for balance (hold a backpack or a water bottle to add load)</li><li>Hinge: push the hips back and lower the torso over 3–5 s until it is about horizontal, the free leg rising behind you as a counterweight</li><li>Keep: long flat back, hips level, standing knee soft, weight in the heel — no rounding</li><li>Return: drive the hip forward to tall — that is one rep; do the reps on one leg, then switch</li><li>Balance fails before the hamstring does: fingertips on a wall or counter, hands never carrying weight</li></ul><div class="ladder">Ladder: bodyweight → hold a backpack of books → 5 s lowering → "diver" reach with the arms forward</div></details><div class="swap"><b>Swap it in:</b> snack Option B: 8/side slow single-leg RDLs instead of 3 Nordic negatives. Friday strength bout: 2 × 8/side after the slider curls.</div><div class="cands"><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/05/Bodyweight-Single-Leg-Deadlift.gif" alt="Single-leg Romanian deadlift, bodyweight, side view" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#1 [FitnessProgramer]</b> Single-leg Romanian deadlift, bodyweight, side view</figcaption></figure><figure><img src="https://clapmove.com/media-edge/media/exercises/steps/single-leg-rdl-unsupported/step-3-2x-4247621fa1e02020.webp" alt="How-to still — the bottom position: back leg at hip height, long flat back (dumbbell shown: go without or hold a backpack)" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#2 [ClapMove]</b><span class="proxy" title="variant / cousin movement, or equipment shown that you won't have">≈ variant</span> How-to still — the bottom position: back leg at hip height, long flat back (dumbbell shown: go without or hold a backpack)</figcaption></figure><figure><img src="https://firebasestorage.googleapis.com/v0/b/personalfinanceai-cursor.appspot.com/o/trainai%2Fcreator-media%2F2026-10-07%2Ftrainai-dumbbell-single-leg-romanian-deadlift-4b3c855ce1386a09.gif?alt=media&amp;token=acdfe0c4-3c8d-4066-b991-0bebb5a26081" alt="Single-leg Romanian deadlift — dumbbells shown: go without or hold a backpack" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#3 [TrainAI]</b><span class="proxy" title="variant / cousin movement, or equipment shown that you won't have">≈ variant</span> Single-leg Romanian deadlift — dumbbells shown: go without or hold a backpack</figcaption></figure></div></article><article class="ex opt c-blue" id="hinge"><div class="head"><span class="name">3 · Two-leg hip hinge / Romanian deadlift with a backpack</span><span class="chip">Loaded option</span></div><div class="note">The same hinge on two legs, with a backpack of books — more load when option 2 is easy.</div><details class="why"><summary>What it does</summary><p>The same hip-extension pattern as option 2 on two legs, so it can be loaded: hip-extension exercise trains the long hamstrings,[1] and a loaded hinge is the step between bodyweight and anything heavier.</p></details><details class="howto"><summary>How to do it</summary><ul class="cues"><li>Setup: feet hip-width, soft knees, a backpack hugged to the chest (hands on hips if bodyweight only)</li><li>Hinge: push the hips straight back over 3 s, flat back, until the hamstrings stretch hard (torso about horizontal)</li><li>Keep: shins near-vertical, weight mid-foot, back long — a hinge, not a squat</li><li>Return: squeeze the glutes to stand tall; 2 × 10 with a 3 s lowering</li></ul><div class="ladder">Ladder: hands on hips → backpack hugged → backpack hanging → 5 s lowering</div></details><div class="swap"><b>Swap it in:</b> a warm-up set on Friday, or on days when balance is off and option 2 is frustrating.</div><div class="cands"><figure><img src="https://clapmove.com/media-edge/media/exercises/steps/hip-hinge-drill/step-2-2x-057d4925f9cbd6b2.webp" alt="How-to still — the hinge: hips pushed back, flat back, soft knees, hands on hips" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#1 [ClapMove]</b> How-to still — the hinge: hips pushed back, flat back, soft knees, hands on hips</figcaption></figure><figure><img src="https://firebasestorage.googleapis.com/v0/b/personalfinanceai-cursor.appspot.com/o/trainai%2Fcreator-media%2F2026-10-07%2Ftrainai-bodyweight-hip-hinge-ee23c828d5f076fb.gif?alt=media&amp;token=55df634b-4071-430f-ba29-b285307427c6" alt="Hip hinge, bodyweight — hands on hips, hips back, flat back (the clip starts from standing)" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#2 [TrainAI]</b> Hip hinge, bodyweight — hands on hips, hips back, flat back (the clip starts from standing)</figcaption></figure><figure><img src="https://exercisegif.com/gifs/dumbbell-stiff-leg-deadlift/dumbbell-stiff-leg-deadlift-male.gif" alt="Romanian deadlift — dumbbells shown: use a backpack of books" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#3 [ExerciseGIF]</b><span class="proxy" title="variant / cousin movement, or equipment shown that you won't have">≈ variant</span> Romanian deadlift — dumbbells shown: use a backpack of books</figcaption></figure></div></article><article class="ex opt c-red" id="nordic"><div class="head"><span class="name">Still want the Nordic? The home setup that spares the knees</span><span class="chip">Fallback</span></div><div class="note">Kneel on a thick folded blanket (two, if the floor is hard), heels wedged under a heavy piece of furniture, a band fixed overhead to take part of the load, hands catching at the bottom.</div><div class="swap"><b>Honest note:</b> these are practice-based fixes — the injury-prevention evidence is for the exercise itself,[2][3] not for these variations. If it still hurts, it is not your exercise.</div><div class="cands"><figure><img src="https://clapmove.com/media-edge/media/exercises/steps/nordic-hamstring-curl/step-2-2x-3c34dc2be7251305.webp" alt="How-to still — home setup: a thick pad under the knees, heels wedged under a heavy piece of furniture" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#1 [ClapMove]</b> How-to still — home setup: a thick pad under the knees, heels wedged under a heavy piece of furniture</figcaption></figure><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/06/Nordic-Hamstring-Curl.gif" alt="Nordic Hamstring Curl — heels hooked under a bench; use your bed frame" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#2 [FitnessProgramer]</b><span class="proxy" title="variant / cousin movement, or equipment shown that you won't have">≈ variant</span> Nordic Hamstring Curl — heels hooked under a bench; use your bed frame</figcaption></figure><figure><img src="https://exercises.loadmuscle.com/gifs/720/7746.webp" alt="Nordic Hamstring Curl — LoadMuscle (animated webp)" loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"><figcaption><b>#3 [LoadMuscle]</b> Nordic Hamstring Curl — LoadMuscle (animated webp)</figcaption></figure><figure><video src="https://previews.movekit.com/exercises/nordic-hamstring-curl/video.mp4" autoplay muted loop playsinline loading="lazy" onerror="var f=this.closest('figure');f.classList.add('failed');this.remove();"></video><figcaption><b>#4 [Movekit]</b> Nordic Hamstring Curl — Movekit (MP4)</figcaption></figure></div></article><h2 id="swap">How it slots into the week</h2><table class="swap"><tr><th>Where the Nordic sits now</th><th>Replacement</th></tr><tr><td>Mon / Wed / Fri / Sat midday snack — "Option B: 3 light Nordic negatives"</td><td>Option 1: 1–2 sets of 5 slow slider curls, or Option 2: 8/side slow single-leg RDLs</td></tr><tr><td>Friday strength bout — "3 × 3–5 negatives (arm reset), 3–5 s lowering"</td><td>Option 1 as primary (3 × 6–10 slider curls, 4 s eccentric — already in the bout) + Option 2: 2 × 8/side</td></tr><tr><td>Monthly gate (§4.1) — "1 negative ≥ 4 s"</td><td>Option 1: 5 slider curls with a 5 s straighten and no hip sag; or Option 2: 8/side with a 5 s lowering</td></tr></table><h2 id="sources">Sources</h2><ol class="sources"><li><a href="https://pubmed.ncbi.nlm.nih.gov/27467123/">Bourne et al. 2017, Br J Sports Med — Impact of exercise selection on hamstring muscle activation</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27752982/">Al Attar et al. 2017, Sports Med — Nordic programmes and hamstring injury rates (meta-analysis)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21825112/">Petersen et al. 2011, Am J Sports Med — Preventive effect of eccentric training on acute hamstring injuries (RCT)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/23536466/">Askling et al. 2013, Scand J Med Sci Sports — L-protocol vs C-protocol after acute hamstring injury (RCT)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/26170726/">Hamstring activation during common hamstring loading exercises (Nordic, fitball, slide leg), Open Access J Sports Med 2015</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/40856969/">Andrews et al. 2025, Sports Med — Hamstring injury mechanisms and eccentric training adaptations (review)</a></li></ol>
+</main>
+<footer>
+<b>Traffic light:</b> morning RHR + sleep score → green = go · amber = auto-regulate (easy first sets, no failure work) · red = MVD + mobility, runs cancelled — logged as guardrail<br><b>Never:</b> 3 runs/week or consecutive runs · new rungs during deload · Nordics next to a hard run · missing twice in a row · making up lost volume<br>Animations and how-to stills stream from their publishers (ExerciseGIF, FitnessProgramer, TrainAI, Movekit, LoadMuscle, ClapMove, Hockey Training on GIPHY, Physitrack) — an internet connection is needed; no media is hosted here.
+</footer>
+<script>(function(){
+  var day=document.body.dataset.day,today=new Date().toLocaleDateString('sv'),P='fsp:v1:';
+  function k(key){return P+day+':'+key+':'+today;}
+  function sweep(pred){try{for(var i=localStorage.length-1;i>=0;i--){var kk=localStorage.key(i);if(kk.indexOf(P)===0&&pred(kk)){localStorage.removeItem(kk);}}}catch(e){}}
+  sweep(function(kk){return kk.slice(-10)!==today;});
+  // blocks of the day (2026-12-23, owner): collapsed by default, open on click, the open
+  // state remembered for today; Reset clears ticks only, never this state
+  var blks=document.querySelectorAll('details.blk');
+  function setBlk(d,open){try{var kk=k('blk:'+d.dataset.block);if(open){localStorage.setItem(kk,'1');}else{localStorage.removeItem(kk);}}catch(e){}}
+  Array.prototype.forEach.call(blks,function(d){
+    try{if(localStorage.getItem(k('blk:'+d.dataset.block))==='1'){d.open=true;}}catch(e){}
+    if(location.hash==='#b-'+d.dataset.block){d.open=true;}
+    d.addEventListener('toggle',function(){setBlk(d,d.open);});
+  });
+  var ea=document.getElementById('expand-all'),ca=document.getElementById('collapse-all');
+  if(ea){ea.addEventListener('click',function(){Array.prototype.forEach.call(blks,function(d){d.open=true;});});}
+  if(ca){ca.addEventListener('click',function(){Array.prototype.forEach.call(blks,function(d){d.open=false;});});}
+  function visible(){return Array.prototype.filter.call(document.querySelectorAll('article.ex'),function(a){return a.querySelector('input.done')&&!a.classList.contains('hidden')&&!a.closest('[data-option].hidden');});}
+  function update(){
+    var v=visible(),n=0;
+    v.forEach(function(a){var cb=a.querySelector('input.done');if(cb.checked){n++;}a.classList.toggle('is-done',cb.checked);});
+    Array.prototype.forEach.call(blks,function(d){var c=d.querySelector('summary .cnt');if(!c){return;}
+      var va=Array.prototype.filter.call(d.querySelectorAll('article.ex'),function(a){return a.querySelector('input.done')&&!a.classList.contains('hidden')&&!a.closest('[data-option].hidden');});
+      var m=va.filter(function(a){return a.querySelector('input.done').checked;}).length;
+      c.textContent=m?(m+'/'+va.length+' done'):(va.length+(va.length===1?' exercise':' exercises'));});
+    var dc=document.getElementById('done-count'),tc=document.getElementById('total-count'),bar=document.getElementById('bar');
+    if(dc){dc.textContent=n;}if(tc){tc.textContent=v.length;}if(bar){bar.style.width=(v.length?Math.round(100*n/v.length):0)+'%';}
+    var dd=document.getElementById('day-done');if(dd){dd.classList.toggle('show',v.length>0&&n>=v.length);}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('article.ex'),function(a){
+    var key=a.dataset.key,cb=a.querySelector('input.done');if(!cb){return;}
+    try{cb.checked=localStorage.getItem(k(key))==='1';}catch(e){}
+    cb.addEventListener('change',function(){try{if(cb.checked){localStorage.setItem(k(key),'1');}else{localStorage.removeItem(k(key));}}catch(e){}update();});
+  });
+  var r=document.getElementById('reset');if(r){r.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('article.ex input.done'),function(cb){cb.checked=false;});
+    sweep(function(kk){return kk.indexOf(P+day+':')===0&&kk.slice(-10)===today&&kk.indexOf(':blk:')===-1;});update();});}
+  var sw=document.querySelectorAll('input[name="option"]');
+  if(sw.length){
+    Array.prototype.forEach.call(sw,function(x){x.addEventListener('change',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-option]'),function(g){g.classList.toggle('hidden',g.getAttribute('data-option')!==x.value);});
+      Array.prototype.forEach.call(document.querySelectorAll('.switch label'),function(l){l.classList.toggle('on',l.contains(x));});
+      try{localStorage.setItem(k('option'),x.value);}catch(e){}update();});});
+    var saved=null;try{saved=localStorage.getItem(k('option'));}catch(e){}
+    var target=document.querySelector('input[name="option"][value="'+(saved||'')+'"]');
+    if(target&&saved&&!target.checked){target.click();}else{update();}
+  }
+  var ctx=null;
+  function beep(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();var t=ctx.currentTime;[0,0.18].forEach(function(off){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+off);g.gain.exponentialRampToValueAtTime(0.3,t+off+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.15);o.connect(g);g.connect(ctx.destination);o.start(t+off);o.stop(t+off+0.16);});}catch(e){}}
+  Array.prototype.forEach.call(document.querySelectorAll('button.timer'),function(b){
+    var s=parseInt(b.getAttribute('data-s'),10);b.textContent='\u25B6 '+s+' s';
+    b.addEventListener('click',function(){
+      if(b.dataset.running){return;}b.dataset.running='1';b.classList.add('running');b.classList.remove('finished');
+      var left=s;b.textContent=left+' s';
+      var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);delete b.dataset.running;b.classList.remove('running');b.classList.add('finished');b.textContent='\u2713 '+s+' s';beep();setTimeout(function(){b.classList.remove('finished');b.textContent='\u25B6 '+s+' s';},4000);}else{b.textContent=left+' s';}},1000);
+    });
+  });
+  // on a phone the day strip scrolls sideways: keep the current day's tab in view
+  var here=document.querySelector('nav.days a.here');if(here){try{here.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
+  update();
+})();</script>
+</body></html>
